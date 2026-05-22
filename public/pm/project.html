@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目详情</title>
+<link rel="stylesheet" href="css/pm.css">
+</head>
+<body>
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="dot"></span> ProjFlow
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">
+        <span class="nav-icon">🏠</span> 首页
+      </a>
+      <a href="#" id="navBack">
+        <span class="nav-icon">📋</span> 项目列表
+      </a>
+      <a href="../index.html">
+        <span class="nav-icon">🎨</span> 产品展示
+      </a>
+    </nav>
+    <div class="sidebar-footer">ProjFlow v1.0</div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content" id="mainContent">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="mobile-toggle" id="menuToggle">☰</button>
+        <div class="breadcrumb">
+          <a href="index.html">项目</a>
+          <span class="sep">/</span>
+          <span id="pjNameBreadcrumb">加载中...</span>
+        </div>
+      </div>
+      <div id="topbarActions"></div>
+    </div>
+
+    <!-- Stats mini bar -->
+    <div style="background:#fff;padding:12px 24px;display:flex;gap:24px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-secondary);" id="miniStats">
+      <span>📋 <strong id="msTotal">0</strong> 任务</span>
+      <span>✅ <strong id="msDone">0</strong> 已完成</span>
+      <span>👥 <strong id="msMembers">0</strong> 成员</span>
+      <span>🔥 <strong id="msHigh">0</strong> 高优先级</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabs">
+      <button class="tab-item active" data-tab="kanban">📌 看板</button>
+      <button class="tab-item" data-tab="list">📋 列表</button>
+      <button class="tab-item" data-tab="timeline">📅 时间线</button>
+      <button class="tab-item" data-tab="members">👥 成员</button>
+      <button class="tab-item" data-tab="settings">⚙️ 设置</button>
+    </div>
+
+    <!-- View Panels -->
+    <div class="view-container">
+      <div class="view-panel active" id="panel-kanban">
+        <div class="kanban-wrap" id="kanban"></div>
+      </div>
+      <div class="view-panel" id="panel-list">
+        <div class="list-wrap" id="listView"></div>
+      </div>
+      <div class="view-panel" id="panel-timeline">
+        <div class="timeline-wrap" id="timelineView"></div>
+      </div>
+      <div class="view-panel" id="panel-members">
+        <div class="members-section" id="membersView"></div>
+      </div>
+      <div class="view-panel" id="panel-settings">
+        <div class="settings-section" id="settingsView"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Task Detail Panel -->
+<div class="detail-backdrop" id="detailBackdrop"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-head">
+    <span>任务详情</span>
+    <button class="close-btn" id="closeDetail">&times;</button>
+  </div>
+  <div class="detail-body" id="detailBody"></div>
+  <div class="detail-actions" id="detailActions"></div>
+</div>
+
+<!-- Create Task Modal -->
+<div class="modal-overlay" id="createTaskModal">
+  <div class="modal-box">
+    <h3>新建任务</h3>
+    <div class="field">
+      <label>任务标题</label>
+      <input type="text" id="ctTitle" placeholder="输入任务标题" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>任务描述</label>
+      <textarea id="ctDesc" placeholder="输入描述（可选）"></textarea>
+    </div>
+    <div class="field">
+      <label>优先级</label>
+      <select id="ctPriority">
+        <option value="none">无优先级</option>
+        <option value="low">低</option>
+        <option value="medium">中</option>
+        <option value="high">高</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>负责人</label>
+      <select id="ctAssignee"><option value="">未分配</option></select>
+    </div>
+    <div class="field">
+      <label>截止日期</label>
+      <input type="date" id="ctDueDate">
+    </div>
+    <input type="hidden" id="ctGroupId">
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="cancelCreateTask">取消</button>
+      <button class="btn btn-primary" id="confirmCreateTask">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Project Confirm -->
+<div class="modal-overlay" id="deleteProjectModal">
+  <div class="modal-box">
+    <h3 style="color:var(--red);">⚠️ 删除项目</h3>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">确定要删除此项目吗？项目下所有任务将被永久删除，此操作无法撤销。</p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="cancelDeleteProject">取消</button>
+      <button class="btn btn-danger" id="confirmDeleteProject">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/pm-api.js"></script>
+<script src="js/project-core.js"></script>
+<script src="js/pm-kanban.js"></script>
+<script src="js/list-view.js"></script>
+<script src="js/timeline-view.js"></script>
+</body>
+</html>

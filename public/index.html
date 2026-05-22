@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>产品展示</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header h1 { font-size: 18px; font-weight: 600; }
+    .header .admin-link { font-size: 13px; color: var(--muted); margin-top: 2px; display: inline-block; }
+
+    /* ===== Carousel ===== */
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .carousel-wrap { height: 360px; } }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s ease;
+      will-change: transform;
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      position: relative;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-slide .slide-title {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 16px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.55));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .carousel-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .carousel-dot.active { background: #fff; width: 18px; border-radius: 3px; }
+
+    /* carousel empty state */
+    .carousel-empty {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      font-size: 15px;
+    }
+
+    /* ===== Product Grid ===== */
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 16px 0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 16px;
+    }
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 24px 16px;
+      }
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .product-card:active { transform: scale(0.97); }
+
+    .product-card .img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+    .product-card .img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .product-card .img-count {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .product-card .info {
+      padding: 10px 12px;
+    }
+    .product-card .title {
+      font-size: 14px;
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s;
+    }
+    .lightbox.show { opacity: 1; visibility: visible; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      z-index: 10;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .lightbox-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .lightbox-main img {
+      max-width: 92vw;
+      max-height: 70vh;
+      object-fit: contain;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .lightbox-main:hover .lightbox-nav,
+    .lightbox-main:active .lightbox-nav { opacity: 1; }
+    @media (max-width: 768px) {
+      .lightbox-nav { width: 36px; height: 36px; font-size: 16px; }
+    }
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+
+    .lightbox-counter {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 14px;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 14px;
+      border-radius: 12px;
+    }
+
+    /* Lightbox thumbnails */
+    .lightbox-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .lightbox-thumbs .thumb {
+      width: 48px; height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      opacity: 0.45;
+      cursor: pointer;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .lightbox-thumbs .thumb.active {
+      opacity: 1;
+      border-color: #fff;
+    }
+
+    /* ===== Error state ===== */
+    .error-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .error-state p { color: var(--muted); margin-bottom: 16px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>产品展示</h1>
+    <a class="admin-link" href="admin.html">管理后台</a>
+  </div>
+
+  <!-- Carousel -->
+  <div class="carousel-wrap" id="carousel">
+    <div class="carousel-empty">暂无产品图</div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+
+  <!-- Section title -->
+  <div class="section-title">全部产品</div>
+
+  <div class="container" id="app">
+    <div class="spinner" id="loading"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <div class="lightbox-main" id="lightboxMain">
+      <img id="lightboxImg" src="" alt="">
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&lsaquo;</button>
+      <button class="lightbox-nav lightbox-next" id="lightboxNext">&rsaquo;</button>
+    </div>
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/showcase.js"></script>
+</body>
+</html>

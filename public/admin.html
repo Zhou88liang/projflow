@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>管理后台 - 产品展示</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-header">
+    <h1>管理后台</h1>
+    <a class="back-link" href="index.html">← 返回展示页</a>
+  </div>
+
+  <div class="admin-main">
+    <!-- Upload Form -->
+    <div class="upload-section">
+      <h2>上传产品</h2>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="title">产品名称</label>
+          <input type="text" id="title" name="title" placeholder="请输入产品名称" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>产品图片（可多选，最多10张）</label>
+          <div class="upload-area" id="uploadArea">
+            <div class="placeholder">
+              <span class="icon">🖼️</span>
+              <span>点击选择图片（支持多选）</span>
+            </div>
+            <input type="file" id="images" name="images" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
+          </div>
+          <div class="preview-grid" id="previewGrid"></div>
+        </div>
+        <div class="form-msg" id="formMsg"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="submitBtn">上传产品</button>
+          <button type="button" class="btn btn-reset" id="resetBtn">清空</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Product List -->
+    <div class="product-list-section">
+      <h2>已上传产品 <span class="count" id="productCount"></span></h2>
+      <div class="product-list" id="productList">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

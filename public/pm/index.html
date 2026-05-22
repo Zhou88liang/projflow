@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目管理 - Dashboard</title>
+<link rel="stylesheet" href="css/pm.css">
+</head>
+<body>
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="dot"></span> ProjFlow
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="active">
+        <span class="nav-icon">🏠</span> 首页
+      </a>
+      <a href="#" id="navLark">
+        <span class="nav-icon">🪶</span> 飞书集成
+      </a>
+      <a href="../index.html">
+        <span class="nav-icon">🎨</span> 产品展示
+      </a>
+    </nav>
+    <div class="sidebar-footer">ProjFlow v1.0</div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="mobile-toggle" id="menuToggle">☰</button>
+        <h1>👋 项目总览</h1>
+      </div>
+      <button class="btn btn-primary btn-sm" id="headerCreateBtn">+ 新建项目</button>
+    </div>
+
+    <div class="page-content">
+      <!-- Stats -->
+      <div class="stats-row" id="statsRow"></div>
+
+      <!-- Project Grid -->
+      <div class="section-header">
+        <h2>📋 全部项目</h2>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fabBtn" title="创建项目">+</button>
+
+<!-- Create Project Modal -->
+<div class="modal-overlay" id="createModal">
+  <div class="modal-box">
+    <h3>新建项目</h3>
+    <div class="field">
+      <label>项目名称</label>
+      <input type="text" id="pjName" placeholder="输入项目名称" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>项目描述</label>
+      <textarea id="pjDesc" placeholder="输入项目描述（可选）"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="cancelCreate">取消</button>
+      <button class="btn btn-primary" id="confirmCreate">创建项目</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lark Settings Modal -->
+<div class="modal-overlay" id="larkModal">
+  <div class="modal-box">
+    <h3>🪶 飞书集成配置</h3>
+    <div class="field">
+      <label>Webhook 地址</label>
+      <input type="text" id="larkWebhook" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/xxx">
+      <div class="hint">用于接收任务通知的飞书机器人 Webhook</div>
+    </div>
+    <div class="field">
+      <label>Bot Token</label>
+      <input type="text" id="larkToken" placeholder="输入飞书应用 token">
+    </div>
+    <div class="field">
+      <label style="display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="larkSyncEnabled" style="width:auto;">
+        启用用户同步
+      </label>
+    </div>
+    <div class="field" id="larkSyncInfo" style="font-size:12px;color:var(--text-muted);"></div>
+    <div class="btn-row">
+      <button class="btn btn-outline" id="larkSyncNow">手动同步</button>
+      <button class="btn btn-ghost" id="cancelLark">取消</button>
+      <button class="btn btn-primary" id="saveLark">保存配置</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/pm-api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

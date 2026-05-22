@@ -1,0 +1,224 @@
+.admin-header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  text-align: center;
+}
+.admin-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.admin-header .back-link {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+  display: inline-block;
+}
+
+.admin-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* Upload Form */
+.upload-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.upload-section h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input[type="text"]:focus {
+  border-color: var(--primary);
+}
+
+.upload-area {
+  position: relative;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+  overflow: hidden;
+}
+.upload-area:hover {
+  border-color: var(--primary);
+  background: #f8f7ff;
+}
+
+.upload-area input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-area .placeholder {
+  color: var(--muted);
+  font-size: 14px;
+}
+.upload-area .placeholder .icon {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* multi-preview grid */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.preview-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.preview-item .remove-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.upload-area.has-preview .placeholder { display: none; }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.form-actions .btn { flex: 1; }
+.form-actions .btn-reset {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.form-actions .btn-reset:hover {
+  background: var(--bg);
+}
+
+.form-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  min-height: 20px;
+}
+.form-msg.error { color: var(--danger); }
+.form-msg.success { color: #10b981; }
+
+/* Product List */
+.product-list-section h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.product-list-section .count {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.product-item .thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.product-item .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-item .title {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-item .date {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.product-item .btn-danger {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .admin-main {
+    padding: 12px 10px;
+  }
+  .upload-section {
+    padding: 16px;
+  }
+}
