@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>挪车贴 - 扫码联系车主</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ========== 设置模式：输入手机号生成二维码 ========== -->
+    <div id="setup-mode" class="mode hidden">
+      <div class="card">
+        <h1>🚗 挪车贴</h1>
+        <p class="subtitle">设置您的联系电话，生成二维码贴纸</p>
+
+        <div class="form-group">
+          <label for="phone-input">手机号码</label>
+          <input type="tel" id="phone-input" maxlength="11" placeholder="请输入您的手机号" autocomplete="tel">
+          <span class="hint">仅支持中国大陆 11 位手机号</span>
+        </div>
+
+        <div class="preview-box" id="preview-box">
+          <div class="preview-label">二维码预览</div>
+          <div id="qrcode-preview" class="qrcode-wrapper"></div>
+        </div>
+
+        <button id="gen-btn" class="btn-primary" disabled>生成二维码</button>
+        <button id="print-btn" class="btn-secondary hidden">🖨️ 打印贴纸</button>
+
+        <p class="tip">
+          扫码人将看到您的手机号，并可一键拨打。
+          <br>手机号经过编码处理，不会明文出现在二维码中。
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== 展示模式：扫码后看到的页面 ========== -->
+    <div id="display-mode" class="mode hidden">
+      <div class="card display-card">
+        <div class="icon-row">
+          <span class="icon">📞</span>
+          <span class="icon">🚗</span>
+        </div>
+        <h2>联系车主挪车</h2>
+        <p class="desc">如需挪车，请点击下方按钮拨打车主电话</p>
+
+        <div class="phone-display" id="phone-display">----</div>
+
+        <a id="call-btn" class="btn-call" href="javascript:;">
+          <span class="call-icon">📞</span> 一键拨打
+        </a>
+
+        <p class="privacy-note">
+          🔒 您的隐私受到保护，本页面不会存储任何信息
+        </p>
+      </div>
+    </div>
+
+    <!-- ========== 错误提示 ========== -->
+    <div id="error-toast" class="toast hidden"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
